@@ -399,8 +399,7 @@ html.con-intro { overflow: hidden; }
 .intro-carga { position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; padding: 1.5rem; overflow: hidden; background: radial-gradient(circle at 50% 42%, #1a5873, var(--noche) 70%); cursor: pointer; clip-path: circle(150% at 50% 50%); animation: icFuera .5s cubic-bezier(.7,0,.25,1) 2.3s forwards; }
 .intro-carga > * { position: relative; }
 .intro-carga .ic-sello { position: absolute; left: 50%; top: 50%; width: min(440px, 88vw); translate: -50% -50%; opacity: .12; animation: icSello .6s cubic-bezier(.4,0,.2,1) .05s both; }
-.ic-flor { width: clamp(5rem, 24vw, 7rem); height: auto; padding: .6rem; border-radius: 50%; background: #fff; box-shadow: 0 0 40px #ffffff73; animation: icSello .6s cubic-bezier(.2,1.3,.4,1) .1s both; }
-.ic-a { font: 900 clamp(2.4rem, 11vw, 4rem)/1.1 var(--titulo); text-transform: uppercase; color: var(--manta); animation: icSube .5s ease-out .4s both; }
+.ic-logo { width: clamp(11rem, 52vw, 15rem); height: auto; border-radius: 50%; background: #fff; box-shadow: 0 0 50px #ffffff73; animation: icSello .6s cubic-bezier(.2,1.3,.4,1) .15s both; }
 .ic-x { font-size: 1.4rem; color: var(--ocre); animation: icCruz .45s cubic-bezier(.3,1.5,.5,1) .7s both; }
 .intro-carga small { font-size: .68rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--ocre); animation: icSube .5s ease-out 1.15s both; text-align: center; }
 .intro-carga .ic-b { width: clamp(150px, 44vw, 220px); height: auto; animation: icPalabra .6s cubic-bezier(.16,1,.3,1) .85s both; }
