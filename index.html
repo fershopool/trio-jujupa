@@ -9,11 +9,11 @@
 <meta property="og:description" content="Son huasteco y huapango desde la Ciudad de México.">
 <meta property="og:image" content="https://triojujupa.tlatolli.ollin.digital/img/portada-cine.webp">
 <meta name="theme-color" content="#0b222d">
-<link rel="icon" href="favicon.ico?v=37" sizes="48x48"> <link rel="icon" type="image/png" href="img/icono-48.png?v=37" sizes="48x48"> <link rel="apple-touch-icon" href="apple-touch-icon.png?v=37">
+<link rel="icon" href="favicon.ico?v=38" sizes="48x48"> <link rel="icon" type="image/png" href="img/icono-48.png?v=38" sizes="48x48"> <link rel="apple-touch-icon" href="apple-touch-icon.png?v=38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
 <div class="intro-carga" id="intro-carga" aria-hidden="true">
@@ -57,7 +57,10 @@
 </header>
 
 <aside class="globo" aria-label="Aviso de la rifa" hidden>
-  <a href="#avisos"><b>30<small>Dic</small></b><span><strong>¡Gran rifa!</strong>Toca para ver</span></a>
+  <a href="#avisos" aria-label="Gran rifa el 30 de diciembre. Ver aviso">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path id="aro" fill="none" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/><text><textPath href="#aro" textLength="278">¡Gran rifa! ✦ Toca aquí ✦</textPath></text></svg>
+    <b>30<small>Dic</small></b>
+  </a>
   <button type="button" aria-label="Cerrar aviso">×</button>
   <span class="papelitos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
 </aside>
@@ -87,7 +90,11 @@
         <p class="sobre">Trío Jujupa invita</p>
         <h3>Gran rifa</h3>
         <p>La rifa se realizará el <strong>miércoles 30 de diciembre a las 7:00 p.m.</strong></p>
-        <p class="cuenta" hidden></p>
+        <div class="cuenta" role="timer" hidden>
+          <p>Faltan</p>
+          <span><b data-u="d">0</b><small>días</small></span><span><b data-u="h">00</b><small>horas</small></span><span><b data-u="m">00</b><small>min</small></span><span><b data-u="s">00</b><small>seg</small></span>
+        </div>
+        <p class="ya" hidden>Esta rifa ya se realizó</p>
         <a class="boton" href="https://wa.me/525563193755?text=Hola%2C%20Tr%C3%ADo%20Jujupa.%20Quiero%20informaci%C3%B3n%20sobre%20la%20rifa%20del%2030%20de%20diciembre." target="_blank" rel="noopener">Pedir informes</a>
       </div>
     </article>
@@ -259,7 +266,7 @@
   <p class="pie-nota">© 2026 Trío Jujupa · Ciudad de México</p>
 </footer>
 
-<script src="arbol.js?v=37" defer></script>
-<script src="ui.js?v=37" defer></script>
+<script src="arbol.js?v=38" defer></script>
+<script src="ui.js?v=38" defer></script>
 </body>
 </html>

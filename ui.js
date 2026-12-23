@@ -106,17 +106,24 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.portada, .cinta, .tira').forEach(el => vigia.observe(el));
 }
 
-// Avisos con fecha: cuánto falta, y aviso cuando ya pasó
+// Avisos con fecha: reloj que corre, y aviso cuando ya pasó
 document.querySelectorAll('.boleto[data-fecha]').forEach(boleto => {
   const cuenta = boleto.querySelector('.cuenta'), fecha = new Date(boleto.dataset.fecha);
   const pintar = () => {
-    const min = Math.ceil((fecha - Date.now()) / 60000), d = Math.floor(min / 1440), h = Math.floor(min / 60) % 24;
-    cuenta.textContent = min <= 0 ? 'Esta rifa ya se realizó'
-      : d ? `Faltan ${d} d ${h} h` : h ? `¡Es hoy! Faltan ${h} h ${min % 60} min` : `¡Faltan ${min} min!`;
-    cuenta.hidden = false;
+    const seg = Math.max(0, Math.ceil((fecha - Date.now()) / 1000));
+    cuenta.hidden = !seg;
+    boleto.querySelector('.ya').hidden = !!seg;
+    if (!seg) return clearInterval(reloj);
+    const valor = { d: seg / 86400, h: seg / 3600 % 24, m: seg / 60 % 60, s: seg % 60 };
+    cuenta.querySelectorAll('b').forEach(b => {
+      const u = b.dataset.u, texto = String(Math.floor(valor[u])).padStart(u === 'd' ? 1 : 2, '0');
+      if (b.textContent === texto) return;
+      b.textContent = texto;
+      if (!quieto) b.animate([{ opacity: 0, translate: '0 -35%' }, { opacity: 1, translate: '0 0' }], { duration: 300, easing: 'ease-out' });
+    });
   };
+  const reloj = setInterval(pintar, 1000);
   pintar();
-  setInterval(pintar, 60000);
 });
 
 // Globo de la rifa: solo sobre la portada, se puede cerrar y desaparece cuando pasa la fecha
