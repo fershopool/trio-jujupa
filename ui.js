@@ -105,3 +105,27 @@ if ('IntersectionObserver' in window) {
   const vigia = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('quieto', !e.isIntersecting)));
   document.querySelectorAll('.portada, .cinta, .tira').forEach(el => vigia.observe(el));
 }
+
+// Avisos con fecha: cuánto falta, y aviso cuando ya pasó
+document.querySelectorAll('.boleto[data-fecha]').forEach(boleto => {
+  const cuenta = boleto.querySelector('.cuenta'), fecha = new Date(boleto.dataset.fecha);
+  const pintar = () => {
+    const min = Math.ceil((fecha - Date.now()) / 60000), d = Math.floor(min / 1440), h = Math.floor(min / 60) % 24;
+    cuenta.textContent = min <= 0 ? 'Esta rifa ya se realizó'
+      : d ? `Faltan ${d} d ${h} h` : h ? `¡Es hoy! Faltan ${h} h ${min % 60} min` : `¡Faltan ${min} min!`;
+    cuenta.hidden = false;
+  };
+  pintar();
+  setInterval(pintar, 60000);
+});
+
+// Globo de la rifa: solo sobre la portada, se puede cerrar y desaparece cuando pasa la fecha
+const globo = document.querySelector('.globo');
+const rifa = document.querySelector('.boleto[data-fecha]');
+if (globo && rifa && Date.now() < new Date(rifa.dataset.fecha)) {
+  globo.hidden = false;
+  globo.querySelector('button').addEventListener('click', () => globo.remove());
+  const portada = document.querySelector('.portada');
+  if (portada && 'IntersectionObserver' in window)
+    new IntersectionObserver(([e]) => globo.classList.toggle('fuera', e.intersectionRatio < .35), { threshold: [0, .35] }).observe(portada);
+}

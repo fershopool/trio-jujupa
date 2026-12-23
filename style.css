@@ -410,3 +410,69 @@ html.con-intro { overflow: hidden; }
 @keyframes icPalabra { from { opacity: 0; clip-path: inset(0 50%); } to { clip-path: inset(0); } }
 @keyframes icFuera { to { clip-path: circle(0 at 50% 50%); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .intro-carga { display: none; } }
+
+/* ===== Avisos: boleto de papel picado ===== */
+.avisos { isolation: isolate; text-align: center; background: radial-gradient(circle at 50% 0, #1a5873, var(--noche) 75%); }
+.avisos::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url(img/textura.webp) 0 0 / 300px; opacity: .08; pointer-events: none; }
+.avisos h2::after { margin-inline: auto; }
+.boleto { --corte: 13rem; display: grid; grid-template-columns: var(--corte) minmax(0, 1fr); max-width: 52rem; margin: 2.5rem auto 0; color: var(--noche); filter: drop-shadow(0 24px 30px #0008); }
+.boleto + .boleto { margin-top: 1.5rem; }
+.boleto > * { margin: 0; min-width: 0; }
+.talon { display: grid; place-items: center; padding: 1.5rem 1rem; background: var(--grana); color: var(--manta); border-radius: 18px 0 0 18px; border-right: 3px dashed var(--manta);
+  mask: radial-gradient(14px at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(14px at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.talon time { display: grid; justify-items: center; font-family: var(--titulo); text-transform: uppercase; line-height: 1; }
+.talon b { font-size: 6.5rem; font-weight: 900; }
+.talon span { font-size: 1.6rem; font-weight: 900; letter-spacing: .1em; }
+.talon small { margin-top: .9rem; padding: .35rem .8rem; border: 2px solid var(--manta); font-size: 1.2rem; font-weight: 700; }
+.cuerpo { display: grid; justify-items: center; gap: .6rem; padding: 2rem 1.5rem; background: var(--manta); border-radius: 0 18px 18px 0;
+  mask: radial-gradient(14px at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(14px at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.cuerpo > * { margin: 0; }
+.cuerpo img { width: 4.5rem; height: auto; }
+.cuerpo .sobre { margin: 0; font-size: .95rem; color: var(--teal); }
+.cuerpo h3 { font: 900 clamp(2.6rem, 8vw, 4rem)/1 var(--titulo); text-transform: uppercase; color: var(--grana); }
+.cuenta { font: 700 1.2rem var(--titulo); text-transform: uppercase; letter-spacing: .1em; color: var(--teal); }
+.cuerpo .boton { margin-top: .5rem; }
+.cuerpo .boton:hover { background: var(--noche); border-color: var(--noche); color: var(--manta); }
+@media (max-width: 40rem) {
+  .boleto { grid-template-columns: minmax(0, 1fr); }
+  .talon { border-radius: 18px 18px 0 0; border-right: 0; border-bottom: 3px dashed var(--manta);
+    mask: radial-gradient(14px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(14px at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat; }
+  .cuerpo { border-radius: 0 0 18px 18px;
+    mask: radial-gradient(14px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(14px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat; }
+}
+
+/* ===== Globo de la portada: salta y lleva a Avisos ===== */
+.globo { position: fixed; z-index: 30; right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom)); transition: translate .35s, opacity .35s, visibility .35s; animation: globo-salta .7s cubic-bezier(.2,1.6,.4,1) .9s both; }
+.globo[hidden] { display: none; }
+.globo.fuera { opacity: 0; visibility: hidden; translate: 0 1.5rem; }
+.con-intro .globo, .con-intro .globo * { animation-play-state: paused; }
+.globo a { display: flex; align-items: center; gap: .75rem; padding: .4rem 1.1rem .4rem .4rem; border-radius: 999px; background: var(--manta); color: var(--noche); border: 3px solid var(--grana); box-shadow: 0 12px 30px #000a; text-decoration: none; animation: globo-late 2.4s ease-in-out 2s infinite; }
+.globo b { display: grid; place-content: center; justify-items: center; width: 3.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--grana); color: var(--manta); font: 900 1.6rem/.85 var(--titulo); }
+.globo small { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+.globo a > span { display: grid; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.globo strong { font: 900 1.45rem/1.1 var(--titulo); letter-spacing: .03em; color: var(--grana); }
+.globo button { position: absolute; top: -1.1rem; right: -.3rem; display: grid; place-items: center; width: 2rem; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2px solid var(--manta); background: var(--noche); color: var(--manta); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.papelitos { position: absolute; top: 50%; left: 50%; pointer-events: none; }
+.papelitos i { position: absolute; width: 9px; height: 13px; background: var(--ocre); opacity: 0; animation: papelito .9s ease-out 1.15s both; --x: -130px; --y: -60px; }
+.papelitos i:nth-child(2) { --x: -90px; --y: -95px; background: var(--grana); }
+.papelitos i:nth-child(3) { --x: -40px; --y: -75px; background: var(--verde); }
+.papelitos i:nth-child(4) { --x: 5px; --y: -105px; }
+.papelitos i:nth-child(5) { --x: 55px; --y: -80px; background: var(--grana); }
+.papelitos i:nth-child(6) { --x: -150px; --y: -10px; background: var(--verde); }
+.papelitos i:nth-child(7) { --x: -65px; --y: -45px; background: var(--manta); }
+.papelitos i:nth-child(8) { --x: 30px; --y: -50px; background: var(--manta); }
+@keyframes globo-salta { from { opacity: 0; scale: .2; translate: 0 3rem; } }
+@keyframes globo-late { 0%, 70%, 100% { scale: 1; rotate: 0deg; } 76% { scale: 1.07; rotate: -2deg; } 84% { scale: 1.02; rotate: 2deg; } }
+@keyframes papelito { 0% { opacity: 1; translate: 0 0; rotate: 0deg; } 100% { opacity: 0; translate: var(--x) var(--y); rotate: 320deg; } }
+@media (prefers-reduced-motion: reduce) { .globo, .globo a { animation: none; } .papelitos { display: none; } }
+/* en el teléfono: sello redondo arriba a la derecha, sin tapar botones ni foto */
+@media (max-width: 40rem) {
+  .globo { top: 5.6rem; right: .5rem; bottom: auto; }
+  .globo a { flex-direction: column; justify-content: center; gap: 0; width: 5rem; aspect-ratio: 1; padding: 0; border-radius: 50%; background: var(--grana); border-color: var(--manta); }
+  .globo b { width: auto; aspect-ratio: auto; background: none; }
+  .globo a > span { font-size: 0; }
+  .globo strong { font-size: .95rem; color: var(--manta); }
+  .globo button { top: -.5rem; right: -.2rem; width: 1.75rem; }
+  .papelitos i { translate: 0 0; --y: 70px; }
+  .papelitos i:nth-child(even) { --y: 110px; }
+}

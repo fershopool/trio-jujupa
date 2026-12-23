@@ -9,11 +9,11 @@
 <meta property="og:description" content="Son huasteco y huapango desde la Ciudad de México.">
 <meta property="og:image" content="https://triojujupa.tlatolli.ollin.digital/img/portada-cine.webp">
 <meta name="theme-color" content="#0b222d">
-<link rel="icon" href="favicon.ico?v=34" sizes="48x48"> <link rel="icon" type="image/png" href="img/icono-48.png?v=34" sizes="48x48"> <link rel="apple-touch-icon" href="apple-touch-icon.png?v=34">
+<link rel="icon" href="favicon.ico?v=37" sizes="48x48"> <link rel="icon" type="image/png" href="img/icono-48.png?v=37" sizes="48x48"> <link rel="apple-touch-icon" href="apple-touch-icon.png?v=37">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 <div class="intro-carga" id="intro-carga" aria-hidden="true">
@@ -47,7 +47,7 @@
   </a>
   <button type="button" class="hamburguesa" popovertarget="menu" aria-label="Abrir menú"><span></span></button>
   <nav aria-label="Principal" id="menu" popover>
-    <a href="#trio">El trío</a>
+    <a href="#avisos">Avisos</a><a href="#trio">El trío</a>
     <a href="#historia">Historia</a>
     <a href="#escucha">Escúchanos</a>
     <a href="#repertorio">Repertorio</a>
@@ -55,6 +55,12 @@
   </nav>
   <a class="contacto" href="#contrata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Contáctanos</a>
 </header>
+
+<aside class="globo" aria-label="Aviso de la rifa" hidden>
+  <a href="#avisos"><b>30<small>Dic</small></b><span><strong>¡Gran rifa!</strong>Toca para ver</span></a>
+  <button type="button" aria-label="Cerrar aviso">×</button>
+  <span class="papelitos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</aside>
 
 <main id="contenido">
   <section class="portada" id="inicio">
@@ -70,6 +76,22 @@
   </section>
 
   <div class="cinta" aria-hidden="true"><div><p><span>Las tres huastecas</span><span>La llorona</span><span>El alegre</span><span>Las canastas</span><span>El toro requesón</span><span>Son huasteco</span><span>Huapango</span></p><p><span>Las tres huastecas</span><span>La llorona</span><span>El alegre</span><span>Las canastas</span><span>El toro requesón</span><span>Son huasteco</span><span>Huapango</span></p></div></div>
+
+  <section id="avisos" class="bloque avisos" aria-labelledby="t-avisos">
+    <h2 id="t-avisos">Avisos</h2>
+    <!-- un <article class="boleto"> por aviso; data-fecha activa la cuenta regresiva -->
+    <article class="boleto" data-fecha="2026-12-30T19:00:00-06:00">
+      <p class="talon"><time datetime="2026-12-30T19:00-06:00"><b>30</b><span>Diciembre</span><small>7:00 p.m.</small></time></p>
+      <div class="cuerpo">
+        <img src="img/flor.png" alt="" width="401" height="373" loading="lazy">
+        <p class="sobre">Trío Jujupa invita</p>
+        <h3>Gran rifa</h3>
+        <p>La rifa se realizará el <strong>miércoles 30 de diciembre a las 7:00 p.m.</strong></p>
+        <p class="cuenta" hidden></p>
+        <a class="boton" href="https://wa.me/525563193755?text=Hola%2C%20Tr%C3%ADo%20Jujupa.%20Quiero%20informaci%C3%B3n%20sobre%20la%20rifa%20del%2030%20de%20diciembre." target="_blank" rel="noopener">Pedir informes</a>
+      </div>
+    </article>
+  </section>
 
   <section id="trio" class="bloque">
     <h2>El trío</h2>
@@ -220,7 +242,7 @@
 
 <footer>
   <nav class="pie-nav" aria-label="Pie de página">
-    <a href="#trio">El trío</a><a href="#historia">Historia</a><a href="#escucha">Escúchanos</a><a href="#repertorio">Repertorio</a><a href="#camino">En el camino</a><a href="#contrata">Contrataciones</a>
+    <a href="#avisos">Avisos</a><a href="#trio">El trío</a><a href="#historia">Historia</a><a href="#escucha">Escúchanos</a><a href="#repertorio">Repertorio</a><a href="#camino">En el camino</a><a href="#contrata">Contrataciones</a>
   </nav>
   <p class="pie-redes"><a href="https://wa.me/525563193755" target="_blank" rel="noopener">WhatsApp 55 6319 3755</a><a href="https://open.spotify.com/artist/5WwCh5vJi2WEjlGFCQo14r" target="_blank" rel="noopener">Spotify</a><a href="https://www.youtube.com/channel/UCneltnE4xhJO3Qw8wGd-zbQ" target="_blank" rel="noopener">YouTube</a></p>
   <div class="alianza">
@@ -237,7 +259,7 @@
   <p class="pie-nota">© 2026 Trío Jujupa · Ciudad de México</p>
 </footer>
 
-<script src="arbol.js?v=34" defer></script>
-<script src="ui.js?v=34" defer></script>
+<script src="arbol.js?v=37" defer></script>
+<script src="ui.js?v=37" defer></script>
 </body>
 </html>
