@@ -448,6 +448,16 @@ html.con-intro { overflow: hidden; }
     mask: radial-gradient(14px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(14px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat; }
 }
 
+.juntos { margin: 1rem 0 0; font: 900 clamp(1.4rem, 5vw, 2rem) var(--titulo); text-transform: uppercase; letter-spacing: .06em; }
+.juntos span { color: var(--ocre); padding-inline: .25em; }
+.cuerpo img.foto { width: 100%; max-width: 22rem; border-radius: 12px; }
+.cuerpo h3 { text-wrap: balance; font-size: clamp(2.3rem, 7vw, 3.4rem); }
+.trae { list-style: none; padding: 0; font-weight: 600; }
+.trae li::before { content: "✦ "; color: var(--grana); }
+.pronto { display: grid; justify-items: center; gap: .6rem; max-width: 52rem; margin: 2.5rem auto 0; padding: 1.75rem 1.5rem; border: 2px dashed var(--ocre); border-radius: 18px; }
+.pronto > * { margin: 0; }
+.pronto h3 { font: 900 clamp(2rem, 7vw, 3rem)/1 var(--titulo); text-transform: uppercase; color: var(--ocre); }
+
 /* ===== Globo de la portada: sello giratorio que lleva a Avisos ===== */
 .globo { --t: 7.5rem; position: fixed; z-index: 30; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); transition: translate .35s, opacity .35s, visibility .35s; animation: globo-salta .8s cubic-bezier(.2,1.7,.4,1) .9s both; }
 .globo[hidden] { display: none; }

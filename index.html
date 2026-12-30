@@ -9,11 +9,11 @@
 <meta property="og:description" content="Son huasteco y huapango desde la Ciudad de México.">
 <meta property="og:image" content="https://triojujupa.tlatolli.ollin.digital/img/portada-cine.webp">
 <meta name="theme-color" content="#0b222d">
-<link rel="icon" href="favicon.ico?v=38" sizes="48x48"> <link rel="icon" type="image/png" href="img/icono-48.png?v=38" sizes="48x48"> <link rel="apple-touch-icon" href="apple-touch-icon.png?v=38">
+<link rel="icon" href="favicon.ico?v=39" sizes="48x48"> <link rel="icon" type="image/png" href="img/icono-48.png?v=39" sizes="48x48"> <link rel="apple-touch-icon" href="apple-touch-icon.png?v=39">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 <div class="intro-carga" id="intro-carga" aria-hidden="true">
@@ -56,9 +56,9 @@
   <a class="contacto" href="#contrata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Contáctanos</a>
 </header>
 
-<aside class="globo" aria-label="Aviso de la rifa" hidden>
-  <a href="#avisos" aria-label="Gran rifa el 30 de diciembre. Ver aviso">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><path id="aro" fill="none" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/><text><textPath href="#aro" textLength="278">¡Gran rifa! ✦ Toca aquí ✦</textPath></text></svg>
+<aside class="globo" aria-label="Próxima fecha" hidden>
+  <a href="#avisos" aria-label="En vivo el 30 de diciembre. Ver fecha">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path id="aro" fill="none" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/><text><textPath href="#aro" textLength="278">¡En vivo! ✦ Toca aquí ✦</textPath></text></svg>
     <b>30<small>Dic</small></b>
   </a>
   <button type="button" aria-label="Cerrar aviso">×</button>
@@ -81,22 +81,42 @@
   <div class="cinta" aria-hidden="true"><div><p><span>Las tres huastecas</span><span>La llorona</span><span>El alegre</span><span>Las canastas</span><span>El toro requesón</span><span>Son huasteco</span><span>Huapango</span></p><p><span>Las tres huastecas</span><span>La llorona</span><span>El alegre</span><span>Las canastas</span><span>El toro requesón</span><span>Son huasteco</span><span>Huapango</span></p></div></div>
 
   <section id="avisos" class="bloque avisos" aria-labelledby="t-avisos">
-    <h2 id="t-avisos">Avisos</h2>
-    <!-- un <article class="boleto"> por aviso; data-fecha activa la cuenta regresiva -->
-    <article class="boleto" data-fecha="2026-12-30T19:00:00-06:00">
+    <h2 id="t-avisos">Próximas fechas</h2>
+    <p class="juntos">Trío Jujupa <span>×</span> Trío Los Cuervo</p>
+    <!-- un <article class="boleto"> por fecha, en orden; data-fecha activa la cuenta y el sello, data-horas dura el evento -->
+    <article class="boleto" data-fecha="2026-12-30T19:00:00-06:00" data-horas="2" data-sello="¡En vivo!" data-vivo="¡Estamos en vivo!" data-fin="Gracias por acompañarnos">
       <p class="talon"><time datetime="2026-12-30T19:00-06:00"><b>30</b><span>Diciembre</span><small>7:00 p.m.</small></time></p>
       <div class="cuerpo">
-        <img src="img/flor.png" alt="" width="401" height="373" loading="lazy">
-        <p class="sobre">Trío Jujupa invita</p>
-        <h3>Gran rifa</h3>
-        <p>La rifa se realizará el <strong>miércoles 30 de diciembre a las 7:00 p.m.</strong></p>
+        <img class="foto" src="img/cuervos.webp" alt="Trío Los Cuervo: tres músicos de sombrero negro frente a Bellas Artes" width="1000" height="997" loading="lazy">
+        <p class="sobre">En vivo por Facebook</p>
+        <h3>Despedimos el 2026</h3>
+        <p>Acompáñanos a despedir el año con Trío Jujupa y Trío Los Cuervo, el <strong>miércoles 30 de diciembre a las 7:00 p.m.</strong></p>
+        <ul class="trae"><li>Sorteo de la gran rifa</li><li>Canciones del próximo disco</li><li>Complacencias para quien participe en el en vivo</li></ul>
         <div class="cuenta" role="timer" hidden>
-          <p>Faltan</p>
+          <p>Empezamos en</p>
           <span><b data-u="d">0</b><small>días</small></span><span><b data-u="h">00</b><small>horas</small></span><span><b data-u="m">00</b><small>min</small></span><span><b data-u="s">00</b><small>seg</small></span>
         </div>
-        <p class="ya" hidden>Esta rifa ya se realizó</p>
+        <p class="ya" hidden></p>
+        <a class="boton" href="https://www.facebook.com/Triojujupacdmx" target="_blank" rel="noopener">Ver en vivo en Facebook</a>
       </div>
     </article>
+    <article class="boleto" data-fecha="2027-01-03T16:00:00-06:00" data-horas="4" data-sello="¡Huapango!" data-vivo="¡Hoy es el huapango!" data-fin="Gracias por zapatear con nosotros">
+      <p class="talon"><time datetime="2027-01-03T16:00-06:00"><b>3</b><span>Enero</span><small>4:00 p.m.</small></time></p>
+      <div class="cuerpo">
+        <p class="sobre">Presencial · Domingo</p>
+        <h3>Primer huapango de 2027</h3>
+        <p>Trío Jujupa y Trío Los Cuervo, con canciones del próximo disco.</p>
+        <p><strong>Guie’ Huini</strong><br>Magnolia 148, col. Guerrero, CDMX · cerca del Metro Guerrero<br>Cooperación voluntaria y consciente</p>
+        <p class="ya" hidden></p>
+        <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Magnolia+148%2C+Guerrero%2C+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </article>
+    <div class="pronto">
+      <p class="sobre">Próximamente</p>
+      <h3>Nuevo disco</h3>
+      <p>Lo grabamos en Zacualpan. Mira cómo se vive detrás de cada huapango.</p>
+      <a class="boton hueco" href="https://www.facebook.com/Triojujupacdmx/videos/1892179005408691/" target="_blank" rel="noopener">Ver el vlog, parte 1</a>
+    </div>
   </section>
 
   <section id="trio" class="bloque">
@@ -185,6 +205,9 @@
   <section id="camino" class="bloque">
     <h2>En el camino</h2>
     <div class="calendario pestanas" data-nombre="Presentaciones por año">
+      <section class="anio" data-tab="2027" aria-labelledby="y2027"><h3 id="y2027">2027</h3><ol>
+        <li><a href="https://www.instagram.com/guie_huini/"><time datetime="2027-01-03"><small>ENE</small><strong>3</strong></time><span><b>Primer huapango del año</b>Guie’ Huini, col. Guerrero, CDMX</span></a></li>
+      </ol></section>
       <section class="anio" data-tab="2026" aria-labelledby="y2026"><h3 id="y2026">2026</h3><ol>
         <li><a href="https://enlineadirecta.info/2026/11/05/invitan-al-xxxvii-de-la-fiesta-anual-del-huapango-encuentro-de-las-huastecas-de-amatlan-naranjos-veracruz/"><time datetime="2026-11"><small>2026</small><strong>NOV</strong></time><span><b>Fiesta Anual del Huapango</b>Amatlán, Naranjos, Veracruz</span></a></li>
         <li><a href="https://www.instagram.com/triojujupa/p/Dd_3XMIIBsg/"><time datetime="2026-10-01"><small>OCT</small><strong>1</strong></time><span><b>Son para Milo</b>Azcapotzalco, CDMX</span></a></li>
@@ -265,7 +288,7 @@
   <p class="pie-nota">© 2026 Trío Jujupa · Ciudad de México</p>
 </footer>
 
-<script src="arbol.js?v=38" defer></script>
-<script src="ui.js?v=38" defer></script>
+<script src="arbol.js?v=39" defer></script>
+<script src="ui.js?v=39" defer></script>
 </body>
 </html>

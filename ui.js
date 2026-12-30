@@ -106,14 +106,16 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.portada, .cinta, .tira').forEach(el => vigia.observe(el));
 }
 
-// Avisos con fecha: reloj que corre, y aviso cuando ya pasó
+// Fechas: cuenta regresiva, "en vivo" mientras dura y despedida al terminar
+const fin = boleto => +new Date(boleto.dataset.fecha) + boleto.dataset.horas * 36e5;
 document.querySelectorAll('.boleto[data-fecha]').forEach(boleto => {
-  const cuenta = boleto.querySelector('.cuenta'), fecha = new Date(boleto.dataset.fecha);
+  const cuenta = boleto.querySelector('.cuenta'), ya = boleto.querySelector('.ya'), fecha = new Date(boleto.dataset.fecha);
   const pintar = () => {
     const seg = Math.max(0, Math.ceil((fecha - Date.now()) / 1000));
-    cuenta.hidden = !seg;
-    boleto.querySelector('.ya').hidden = !!seg;
-    if (!seg) return clearInterval(reloj);
+    if (cuenta) cuenta.hidden = !seg;
+    ya.hidden = !!seg;
+    if (!seg) ya.textContent = Date.now() < fin(boleto) ? boleto.dataset.vivo : boleto.dataset.fin;
+    if (!cuenta || !seg) return;
     const valor = { d: seg / 86400, h: seg / 3600 % 24, m: seg / 60 % 60, s: seg % 60 };
     cuenta.querySelectorAll('b').forEach(b => {
       const u = b.dataset.u, texto = String(Math.floor(valor[u])).padStart(u === 'd' ? 1 : 2, '0');
@@ -122,14 +124,19 @@ document.querySelectorAll('.boleto[data-fecha]').forEach(boleto => {
       if (!quieto) b.animate([{ opacity: 0, translate: '0 -35%' }, { opacity: 1, translate: '0 0' }], { duration: 300, easing: 'ease-out' });
     });
   };
-  const reloj = setInterval(pintar, 1000);
+  setInterval(pintar, 1000);
   pintar();
 });
 
-// Globo de la rifa: solo sobre la portada, se puede cerrar y desaparece cuando pasa la fecha
+// Globo: anuncia la siguiente fecha sobre la portada y se puede cerrar
 const globo = document.querySelector('.globo');
-const rifa = document.querySelector('.boleto[data-fecha]');
-if (globo && rifa && Date.now() < new Date(rifa.dataset.fecha)) {
+const proxima = [...document.querySelectorAll('.boleto[data-fecha]')].find(b => Date.now() < fin(b));
+if (globo && proxima) {
+  const dia = proxima.querySelector('.talon b').textContent, mes = proxima.querySelector('.talon span').textContent;
+  globo.querySelector('textPath').textContent = proxima.dataset.sello + ' ✦ Toca aquí ✦';
+  globo.querySelector('a b').firstChild.textContent = dia;
+  globo.querySelector('a small').textContent = mes.slice(0, 3);
+  globo.querySelector('a').setAttribute('aria-label', `${proxima.querySelector('h3').textContent}, ${dia} de ${mes}. Ver fecha`);
   globo.hidden = false;
   globo.querySelector('button').addEventListener('click', () => globo.remove());
   const portada = document.querySelector('.portada');
