@@ -114,6 +114,7 @@ document.querySelectorAll('.boleto[data-fecha]').forEach(boleto => {
     const seg = Math.max(0, Math.ceil((fecha - Date.now()) / 1000));
     if (cuenta) cuenta.hidden = !seg;
     ya.hidden = !!seg;
+    ya.classList.toggle('envivo', !seg && Date.now() < fin(boleto));
     if (!seg) ya.textContent = Date.now() < fin(boleto) ? boleto.dataset.vivo : boleto.dataset.fin;
     if (!cuenta || !seg) return;
     const valor = { d: seg / 86400, h: seg / 3600 % 24, m: seg / 60 % 60, s: seg % 60 };

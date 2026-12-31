@@ -458,6 +458,16 @@ html.con-intro { overflow: hidden; }
 .pronto > * { margin: 0; }
 .pronto h3 { font: 900 clamp(2rem, 7vw, 3rem)/1 var(--titulo); text-transform: uppercase; color: var(--ocre); }
 
+.ya.envivo { padding: .5rem 1.1rem; border-radius: 99px; background: var(--grana); color: var(--manta); }
+.ya.envivo::before { content: ""; display: inline-block; width: .65em; aspect-ratio: 1; margin-right: .5em; border-radius: 50%; background: currentColor; animation: late 1.2s ease-in-out infinite; }
+@keyframes late { 50% { opacity: .2; } }
+.ganador { display: grid; justify-items: center; gap: .4rem; width: 100%; max-width: 22rem; padding: 1.25rem 1rem; border-radius: 16px; background: var(--noche); color: var(--manta); border: 3px solid var(--ocre); }
+.ganador > * { margin: 0; }
+.ganador .sobre { color: var(--cielo); }
+.ganador b { font: 900 6rem/.9 var(--titulo); color: var(--ocre); }
+.ganador h4 { font: 900 1.9rem/1.05 var(--titulo); text-transform: uppercase; text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .ya.envivo::before { animation: none; } }
+
 /* ===== Globo de la portada: sello giratorio que lleva a Avisos ===== */
 .globo { --t: 7.5rem; position: fixed; z-index: 30; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); transition: translate .35s, opacity .35s, visibility .35s; animation: globo-salta .8s cubic-bezier(.2,1.7,.4,1) .9s both; }
 .globo[hidden] { display: none; }
